@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kaşif Tilki</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Kaşif Tilki">
+<meta name="theme-color" content="#dff3ff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#dff3ff;--card:#fff;--fg:#1f2a44;--mut:#5d6b88;--ok:#2fb86b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b2140;--card:#2a3260;--fg:#f3f5ff;--mut:#a9b3d6}}
+:root[data-theme="dark"]{--bg:#1b2140;--card:#2a3260;--fg:#f3f5ff;--mut:#a9b3d6}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#app{height:100%;overflow-y:auto;padding:14px;max-width:520px;margin:0 auto}
+h1{font-size:30px;margin:6px 0;text-align:center}
+.stars{text-align:center;font-size:20px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card,.btn,.opt,.mc{border:0;font:inherit;color:var(--fg);background:var(--card);box-shadow:0 4px 0 rgba(0,0,0,.14)}
+.card{border-radius:24px;padding:12px 6px;font-size:17px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;border-bottom:8px solid var(--c);min-height:118px}
+.card:last-child{grid-column:span 2;min-height:96px}
+.card .e{font-size:48px}
+.btn{border-radius:18px;font-size:20px;padding:10px 16px}
+.btn.on{background:var(--ok);color:#fff}
+.par{display:block;margin:18px auto 8px}
+.top{display:flex;justify-content:space-between;margin-bottom:4px}
+.q{font-size:25px;font-weight:700;text-align:center;margin:12px 4px;line-height:1.3}
+.vis{font-size:44px;text-align:center;line-height:1.25;margin:4px 0 14px;min-height:60px}
+.opts{display:grid;gap:12px}
+.opt{border-radius:24px;padding:14px 18px;font-size:22px;font-weight:700;display:flex;align-items:center;gap:14px;text-align:left}
+.opt .e{font-size:50px}
+.opt.big{font-size:46px;justify-content:center}
+.opt.sw{min-height:84px}
+.opt.good,.mc.m{background:var(--ok);color:#fff}
+.opt.bad{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+@media (prefers-reduced-motion:reduce){.opt.bad{animation:none}}
+.dots{text-align:center;margin-top:16px;color:var(--mut);letter-spacing:4px}
+.mg{display:grid;gap:10px;margin-top:10px}
+.mc{aspect-ratio:1;border-radius:20px;font-size:40px}
+.mc.f{outline:4px solid #38bdf8}
+.end{text-align:center;padding-top:40px}
+.end .big{font-size:90px}
+.end p{font-size:26px;font-weight:700;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:10px 0}
+td{padding:8px 4px;border-bottom:1px solid var(--mut);font-size:17px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0;font-size:18px}
+.note{color:var(--mut);text-align:center}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const A=document.getElementById("app"),$=s=>A.querySelector(s);
+const R=a=>a[Math.random()*a.length|0],R0=k=>Math.random()*k|0,sh=a=>a.slice().sort(()=>Math.random()-.5);
+let S={age:-1,stars:0,voice:1,w:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem("kt")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("kt",JSON.stringify(S))}catch(e){}};
+const say=t=>{if(!S.voice)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="tr-TR";u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+const stat=(id,ok)=>{const w=S.w[id]=S.w[id]||{ok:0,t:0};w.t++;if(ok)w.ok++};
+const K=()=>S.age>0?3:2;
+const mkO=(c,ds)=>sh([{...c,ok:1},...sh(ds).slice(0,K()-1)]);
+const nums=c=>mkO({t:c},[c-2,c-1,c+1,c+2].filter(x=>x>0).map(t=>({t})));
+const AL="ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ".split("");
+const WD=[["Elma","🍎","E"],["Kedi","🐱","K"],["Balık","🐟","B"],["Güneş","☀️","G"],["Çiçek","🌸","Ç"],["Ördek","🦆","Ö"],["Uçak","✈️","U"],["Üzüm","🍇","Ü"],["Horoz","🐓","H"],["Muz","🍌","M"],["Top","⚽","T"],["Yıldız","⭐","Y"],["Zürafa","🦒","Z"],["Fil","🐘","F"],["Araba","🚗","A"],["Domates","🍅","D"]];
+const CO=[["kırmızı","#e53935"],["mavi","#1e88e5"],["sarı","#fdd835"],["yeşil","#43a047"],["turuncu","#fb8c00"],["mor","#8e24aa"],["pembe","#ec407a"],["kahverengi","#6d4c41"]];
+const SP=[["daire","●"],["kare","■"],["üçgen","▲"],["yıldız","★"],["kalp","♥"]];
+const AN=[["kedi","🐱","miyav"],["köpek","🐶","hav hav"],["inek","🐮","möö"],["koyun","🐑","mee"],["ördek","🦆","vak vak"],["horoz","🐓","kukuriku"],["at","🐴","ihaa"],["aslan","🦁",""],["balık","🐟",""],["kurbağa","🐸","vrak vrak"]];
+const LS=["Hangisi dişlerimizi temiz tutar?;🪥|Diş fırçası*;🍭|Şeker;🍫|Çikolata","Yatmadan önce ne yaparız?;🪥|Dişlerimizi fırçalarız*;🍬|Şeker yeriz","Ellerimizi neyle yıkarız?;🧼|Sabun*;🍫|Çikolata;🧸|Oyuncak","Yemekten önce ne yaparız?;🚰|Ellerimizi yıkarız*;🛝|Hemen oynarız","Hangisi sağlıklı?;🍎|Elma*;🍭|Lolipop;🍟|Patates kızartması","Hangisi sağlıklı?;🥕|Havuç*;🍰|Pasta;🥤|Gazlı içecek","Kırmızı ışıkta ne yaparız?;✋|Dururuz*;🏃|Koşarız","Karşıya nereden geçeriz?;🚸|Yaya geçidinden*;🛣️|Yolun ortasından","Oyun bitti. Oyuncakları ne yaparız?;🧺|Toplarız*;🛋️|Yerde bırakırız","Arkadaşın düştü. Ne yaparız?;🤝|Yardım ederiz*;🙈|Görmezden geliriz"];
+const G={
+sayi:()=>{const n=1+R0([5,10,20][S.age]||5);return{q:"Kaç tane var?",v:R(["🍎","⭐","🐟","🎈","🚗"]).repeat(n),o:nums(n)}},
+harf:()=>{const w=R(WD);return{q:w[0]+" hangi harfle başlar?",v:w[1],o:mkO({t:w[2]},AL.filter(x=>x!==w[2]).map(t=>({t})))}},
+renk:()=>{const p=CO.slice(0,S.age>0?8:5),c=R(p);return{q:"Hangisi "+c[0]+"?",o:mkO({s:c[1]},p.filter(x=>x!==c).map(x=>({s:x[1]})))}},
+sekil:()=>{const c=R(SP);return{q:"Hangisi "+c[0]+"?",o:mkO({t:c[1]},SP.filter(x=>x!==c).map(x=>({t:x[1]})))}},
+hayvan:()=>{const c=R(AN),s=c[2]&&Math.random()<.5;return{q:s?c[2]+" diyen hangisi?":"Hangisi "+c[0]+"?",o:mkO({e:c[1]},AN.filter(x=>x!==c).map(x=>({e:x[1]})))}},
+mat:()=>{const a=S.age;let x,y,op="+";
+ if(a<1){x=1+R0(3);y=1+R0(5-x)}else if(a<2){x=1+R0(8);y=1+R0(10-x)}
+ else if(Math.random()<.5){x=2+R0(15);y=1+R0(20-x)}else{op="-";x=5+R0(16);y=1+R0(x-1)}
+ const r=op==="+"?x+y:x-y;
+ return{q:x+(op==="+"?" artı ":" eksi ")+y+" kaç eder?",v:x+" "+op+" "+y+" = ?",o:nums(r)}},
+hayat:()=>{const p=R(LS).split(";");return{q:p[0],o:sh(p.slice(1).map(s=>{const[e,t]=s.replace("*","").split("|");return{e,t,ok:s.endsWith("*")?1:0}}))}},
+kar:()=>G[R(["sayi","harf","renk","sekil","hayvan","mat","hayat"])]()
+};
+const WL=[["sayi","Sayılar","🔢","#38bdf8"],["harf","Harfler","🔤","#f472b6"],["renk","Renkler","🎨","#fb923c"],["sekil","Şekiller","🔺","#a78bfa"],["hayvan","Hayvanlar","🐶","#4ade80"],["mem","Hafıza","🃏","#facc15"],["mat","Matematik","➕","#f87171"],["hayat","Günlük Hayat","🧼","#2dd4bf"],["kar","Karışık","🎲","#818cf8"]];
+const BAD=[[10,"🌱"],[30,"🌟"],[60,"🏅"],[100,"🏆"],[200,"👑"]];
+const topH='<div class="top"><button class="btn" id="bk">⬅️</button><button class="btn" id="sp">🔊</button></div>';
+const optH=(o,k)=>`<button class="opt${o.s?" sw":""}${!o.e&&!o.s?" big":""}" data-k="${k}"${o.s?` style="background:${o.s}"`:""}>${o.e?`<span class="e">${o.e}</span>`:""}${o.t!==undefined?o.t:""}</button>`;
+function stop(){try{speechSynthesis.cancel()}catch(e){}}
+function agePick(){
+  A.innerHTML='<h1>🦊 Kaşif Tilki</h1><p class="note">Ebeveyn: çocuğun yaş grubunu seçin</p><div class="q">Kaç yaşındasın?</div><div class="opts">'+["3-4 yaş","5-6 yaş","7-8 yaş"].map((t,k)=>`<button class="opt" data-k="${k}"><span class="e">${["🐣","🐥","🦊"][k]}</span>${t}</button>`).join("")+'</div>';
+  say("Kaç yaşındasın?");
+  A.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{S.age=+b.dataset.k;save();home()});
+}
+function home(){
+  if(S.age<0)return agePick();
+  stop();
+  const bd=BAD.filter(b=>S.stars>=b[0]).map(b=>b[1]).join(" ");
+  A.innerHTML='<h1>🦊 Kaşif Tilki</h1><div class="stars">⭐ '+S.stars+" "+(bd||"(ilk rozet için 10 ⭐)")+'</div><div class="grid">'+WL.map(w=>`<button class="card" style="--c:${w[3]}" data-id="${w[0]}"><span class="e">${w[2]}</span>${w[1]}</button>`).join("")+'</div><button class="btn par" id="pr">👨‍👩‍👧 Ebeveyn</button>';
+  A.querySelectorAll(".card").forEach(b=>b.onclick=()=>b.dataset.id==="mem"?mem():play(b.dataset.id));
+  $("#pr").onclick=gate;
+}
+function play(id,i=0,sc=0){
+  if(i>=5)return done(id,sc);
+  const q=G[id](),o=q.o;let tried=0,lock=0;
+  A.innerHTML=topH+`<div class="q">${q.q}</div>`+(q.v?`<div class="vis">${q.v}</div>`:"")+`<div class="opts">${o.map(optH).join("")}</div><div class="dots">${"●".repeat(i)}${"○".repeat(5-i)}</div>`;
+  say(q.q);
+  $("#bk").onclick=home;$("#sp").onclick=()=>say(q.q);
+  A.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if(lock)return;
+    if(o[+b.dataset.k].ok){lock=1;b.classList.add("good");say(R(["Aferin!","Harika!","Bravo!"]));stat(id,!tried);
+      setTimeout(()=>play(id,i+1,sc+(tried?0:1)),1000)}
+    else{tried=1;b.classList.add("bad");say("Tekrar dene");setTimeout(()=>b.classList.remove("bad"),450)}
+  });
+}
+function mem(){
+  const n=[3,4,6][S.age]||3,em=sh(["🐱","🐶","🐸","🦊","🐼","🐰","🦁","🐵"]).slice(0,n),cards=sh([...em,...em]);
+  let open=[],dn=0,mis=0,lock=0;
+  A.innerHTML=topH+`<div class="q">Aynı olanları bul!</div><div class="mg" style="grid-template-columns:repeat(${n===3?3:4},1fr)">${cards.map((c,k)=>`<button class="mc">❓</button>`).join("")}</div>`;
+  say("Aynı olanları bul");
+  $("#bk").onclick=home;$("#sp").onclick=()=>say("Aynı olanları bul");
+  const bs=A.querySelectorAll(".mc");
+  bs.forEach((b,k)=>b.onclick=()=>{
+    if(lock||b.classList.contains("f"))return;
+    b.textContent=cards[k];b.classList.add("f");open.push(k);
+    if(open.length<2)return;
+    const[x,y]=open;open=[];
+    if(cards[x]===cards[y]){bs[x].classList.add("m");bs[y].classList.add("m");stat("mem",1);say("Aferin!");
+      if(++dn===n)setTimeout(()=>done("mem",mis<3?3:mis<7?2:1),900)}
+    else{mis++;stat("mem",0);lock=1;setTimeout(()=>{[x,y].forEach(j=>{bs[j].textContent="❓";bs[j].classList.remove("f")});lock=0},800)}
+  });
+}
+function done(id,sc){
+  const b0=S.stars;S.stars+=sc;save();
+  const nb=BAD.filter(b=>b0<b[0]&&S.stars>=b[0]);
+  A.innerHTML='<div class="end"><div class="big">🎉</div><p>Harikasın!</p><p>⭐ +'+sc+'</p>'+(nb.length?'<p>Yeni rozet: '+nb.map(b=>b[1]).join(" ")+'</p>':'')+'<button class="btn" id="ok">Devam</button></div>';
+  say("Harikasın!");
+  $("#ok").onclick=home;
+}
+function gate(){
+  const a=3+R0(7),b=3+R0(7),o=sh([{t:a+b,ok:1},{t:a+b+1},{t:a+b-1}]);
+  A.innerHTML=topH.replace('<button class="btn" id="sp">🔊</button>','')+`<div class="q">Ebeveyn doğrulaması<br>${a} + ${b} kaç eder?</div><div class="opts">${o.map(optH).join("")}</div>`;
+  $("#bk").onclick=home;
+  A.querySelectorAll(".opt").forEach(x=>x.onclick=()=>o[+x.dataset.k].ok?panel():home());
+}
+function panel(){
+  const rows=WL.map(w=>{const s=S.w[w[0]];return`<tr><td>${w[2]} ${w[1]}</td><td>${s?Math.round(100*s.ok/s.t)+"% ("+s.t+" soru)":"-"}</td></tr>`}).join("");
+  A.innerHTML=`<div class="top"><button class="btn" id="bk">⬅️</button></div><h1>Ebeveyn paneli</h1><p class="note">Toplam ⭐ ${S.stars}. Yüzde, ilk denemede doğru cevap oranıdır.</p><table>${rows}</table><div class="row">Yaş grubu: ${["3-4","5-6","7-8"].map((x,k)=>`<button class="btn${S.age===k?" on":""}" data-a="${k}">${x}</button>`).join("")}</div><div class="row"><button class="btn" id="vo">Ses: ${S.voice?"Açık":"Kapalı"}</button><button class="btn" id="rs">Sıfırla</button></div>`;
+  $("#bk").onclick=home;
+  A.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{S.age=+b.dataset.a;save();panel()});
+  $("#vo").onclick=()=>{S.voice=S.voice?0:1;save();panel()};
+  let sure=0;$("#rs").onclick=function(){if(!sure){sure=1;this.textContent="Emin misin? Tekrar dokun"}else{S={age:S.age,stars:0,voice:S.voice,w:{}};save();panel()}};
+}
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+home();
+</script>
+</body>
+</html>
